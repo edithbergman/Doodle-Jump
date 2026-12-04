@@ -15,12 +15,15 @@ function setup() {
 
   // Moving platforms:
   platforms.push(
-    new Platform(200, 350, 100, 20, color(190, 140, 70), "moving", 2)
+    new Platform(200, 170, 100, 20, color(190, 140, 70), "moving", 2)
   );
 
   platforms.push(
-    new Platform(150, 490, 100, 20, color(190, 140, 70), "moving", 3)
+    new Platform(150, 350, 100, 20, color(190, 140, 70), "moving", 3)
   );
+
+  // Breaking platform:
+  platforms.push(new Platform(250, 2, 100, 20, color(150, 85, 85), "breaking"));
 }
 
 //Create variable for ground.

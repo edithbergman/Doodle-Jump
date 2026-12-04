@@ -1,4 +1,4 @@
-//Creation of platform class: with 4 fundamental properties: xPos, yPos, width, height.
+//Creation of platform class: with fundamental properties:
 export default class Platform {
   xPos;
   yPos;
@@ -7,7 +7,9 @@ export default class Platform {
   platformColor;
   type;
   speed;
+  isBroken;
 
+  //Constructor:
   constructor(x, y, width, height, platformColor, type = "normal", speed = 0) {
     this.xPos = x;
     this.yPos = y;
@@ -16,15 +18,17 @@ export default class Platform {
     this.platformColor = platformColor;
     this.type = type;
     this.speed = speed;
+    this.isBroken = false;
     //constructor automatically runs when a new object is created from the class.
     // The constructor receives and stores the values for each new object created from the class.
   }
 
-  //draw method: draws the platform on the canvas, must be called in the draw function in sketch.js to be executed.
+  //Methods: Must be called to be used.
   draw() {
-    fill(this.platformColor);
-    rect(this.xPos, this.yPos, this.width, this.height);
-    //To be able to draw DIFFERENT platforms.
+    if (!this.isBroken) {
+      fill(this.platformColor);
+      rect(this.xPos, this.yPos, this.width, this.height);
+    }
   }
 
   move() {
@@ -34,6 +38,11 @@ export default class Platform {
       if (this.xPos <= 0 || this.xPos + this.width >= width) {
         this.speed = -this.speed;
       }
+    }
+  }
+  breakPlatform() {
+    if (this.type === "breaking") {
+      this.isBroken = true;
     }
   }
 }
