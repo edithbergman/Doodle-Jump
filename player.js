@@ -5,13 +5,30 @@ export default class Character {
   yPos;
   width;
   height;
+  speed;
+  velocityY;
+  gravity;
+  jumpForce;
 
   // Constructor
-  constructor(x, y, width, height) {
+  constructor(
+    x,
+    y,
+    width,
+    height,
+    speed = 0,
+    velocityY = 0,
+    gravity = 0.5,
+    jumpForce = -12
+  ) {
     this.xPos = x;
     this.yPos = y;
     this.width = width;
     this.height = height;
+    this.speed = speed;
+    this.velocityY = velocityY;
+    this.gravity = gravity;
+    this.jumpForce = jumpForce;
   }
   // Methods
   draw() {
@@ -52,5 +69,25 @@ export default class Character {
 
     pop(); // Restore the mouth transformation
     pop(); // Restore the character transformation
+  }
+
+  move() {
+    if (keyIsDown(LEFT_ARROW)) {
+      this.speed = -5;
+    } else if (keyIsDown(RIGHT_ARROW)) {
+      this.speed = 5;
+    } else {
+      this.speed = 0;
+    }
+    this.xPos += this.speed;
+  }
+
+  jump() {
+    this.velocityY = this.jumpForce;
+  }
+
+  applyGravity() {
+    this.velocityY += this.gravity;
+    this.yPos += this.velocityY;
   }
 }
