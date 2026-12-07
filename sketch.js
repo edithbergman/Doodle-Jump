@@ -87,5 +87,21 @@ function draw() {
     }
   }
 
+  if (character.yPos < 250 && character.velocityY < 0) {
+    let scrollAmount = 250 - character.yPos;
+    for (let platform of platforms) {
+      platform.yPos += scrollAmount;
+    }
+    ground.yPos += scrollAmount;
+    character.yPos = 250;
+  }
+
+  for (let platform of platforms) {
+    if (platform.yPos > height) {
+      platform.yPos = -20;
+      platform.xPos = random(0, 500);
+      platform.isBroken = false;
+    }
+  }
   character.draw();
 }
