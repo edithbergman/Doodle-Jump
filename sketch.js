@@ -62,7 +62,8 @@ function draw() {
   background(200);
   //Start screen:
   if (startScreen === true) {
-    fill(255);
+    image(startScreenImage, 0, 0, width, height);
+    fill(0);
     textSize(40);
     textAlign(CENTER, CENTER);
     text("Press Space to Start", 300, 200);
