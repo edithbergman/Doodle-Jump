@@ -46,9 +46,46 @@ let ground;
 let platforms = [];
 //Create variable for the character:
 let character;
+//Game over variable and image:
+let gameOver = false;
+let gameOverImage;
+//Start screen:
+let startScreen = true;
+let startScreenImage;
+
+function preload() {
+  gameOverImage = loadImage("game-over.jpg");
+  startScreenImage = loadImage("start-game.jpg");
+}
 
 function draw() {
-  background(220);
+  background(200);
+  //Start screen:
+  if (startScreen === true) {
+    fill(255);
+    textSize(40);
+    textAlign(CENTER, CENTER);
+    text("Press Space to Start", 300, 200);
+
+    return;
+  }
+
+  //Game over and restart:
+  if (gameOver === true) {
+    image(gameOverImage, 0, 0, width, height);
+    fill(255);
+    textSize(40);
+    textAlign(CENTER, CENTER);
+    text("Game Over", 300, 300);
+
+    fill(255);
+    textSize(20);
+    textAlign(CENTER, CENTER);
+
+    text("Press Space to Play Again!", 300, 350);
+
+    return;
+  }
   ground.draw();
 
   //Call the methods:
@@ -103,5 +140,19 @@ function draw() {
       platform.isBroken = false;
     }
   }
+
+  if (character.yPos > height) {
+    gameOver = true;
+  }
   character.draw();
+}
+function keyPressed() {
+  if (gameOver === true && keyCode === 32) {
+    platforms = [];
+    gameOver = false;
+    setup();
+  }
+  if (startScreen === true && keyCode === 32) {
+    startScreen = false;
+  }
 }
