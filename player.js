@@ -19,7 +19,7 @@ export default class Character {
     speed = 0,
     velocityY = 0,
     gravity = 0.5,
-    jumpForce = -10
+    jumpForce = -12
   ) {
     this.xPos = x;
     this.yPos = y;
