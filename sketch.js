@@ -67,5 +67,25 @@ function draw() {
     character.yPos = ground.yPos - character.height;
     character.jump();
   }
+
+  // Check for collisions with platforms
+  for (let platform of platforms) {
+    if (
+      platform.isBroken === false &&
+      character.xPos + character.width > platform.xPos &&
+      character.xPos < platform.xPos + platform.width &&
+      character.yPos + character.height >= platform.yPos &&
+      character.yPos <= platform.yPos + platform.height &&
+      character.velocityY > 0
+    ) {
+      character.yPos = platform.yPos - character.height;
+      character.jump();
+
+      if (platform.type === "breaking") {
+        platform.isBroken = true;
+      }
+    }
+  }
+
   character.draw();
 }
