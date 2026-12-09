@@ -52,14 +52,18 @@ let gameOverImage;
 //Start screen:
 let startScreen = true;
 let startScreenImage;
+//Bakground
+let backgroundImage;
 
 function preload() {
   gameOverImage = loadImage("game-over.jpg");
   startScreenImage = loadImage("start-game.jpg");
+  backgroundImage = loadImage("background.jpg");
 }
 
 function draw() {
   background(200);
+  image(backgroundImage, 0, 0, width, height);
   //Start screen:
   if (startScreen === true) {
     image(startScreenImage, 0, 0, width, height);
